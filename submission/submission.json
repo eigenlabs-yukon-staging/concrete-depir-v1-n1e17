@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^17",
+  "title": "Block-Aligned 3-Chunk XOR-Triangle Two-Server PIR (Sub-1n Storage, W = n/3 + w + 1) at n = 10^17",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For all integers L >= 2 and even t >= 128 (w = 32768, n_0 = (3L + 2)*w), the block-aligned 3-chunk XOR-triangle two-server PIR scheme of proof.md is perfectly correct (kc = p) with exact statistical privacy error 2^{-t} <= 2^{-128} (kp = t), achieving S_1 = S_2 = (3L + 1)*w < n_0, R_1 = R_2 = B_1 = B_2 = L + 1, U_1 = U_2 = (L + 1)*w, G_A,1 = G_A,2 = 1[L & (2L) != 0], G_P,1 = 0, G_P,2 = 3*L*w, C_q,1 = C_q,2 = 2, C_a,1 = C_a,2 = (L + 1)*w, G_Q = D_3(L) + 4*t + 1, and G_R = (5*L + 6)*w - 3, matching proof.md section 0 and costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e17",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "xor-triangle",
+          "variant": "xor-triangle-3chunk-aligned-4KiB",
+          "params": "integers L >= 2, even t >= 128, w = 32768",
+          "costs_sha256": "416170f1c3ad9241524dc51099e3ee137ef2c8e12e52c422c2f22751be01fbc0",
           "headline_point": {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "tri1e17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "99999999999967232",
+              "1017252604167",
+              "1017252604167",
+              "33333333333344256",
+              "1",
+              "0",
+              "2",
+              "33333333333344256"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "99999999999967232",
+              "1017252604167",
+              "1017252604167",
+              "33333333333344256",
+              "1",
+              "99999999999934464",
+              "2",
+              "33333333333344256"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "747",
+            "gr": "166666666666754045",
             "kc": "p",
-            "kp": "p"
+            "kp": "128"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m51D15",
+            "x": "tri1e17",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "4469741060147",
-            "S": "73786976294838206464",
-            "C": "4469741060147",
-            "L": "17879100670726",
-            "P": "1178045245237706358784"
+            "W": "33333333333344257",
+            "S": "99999999999967232",
+            "C": "33333333333344258",
+            "L": "166666666666754792",
+            "P": "199999999999901696"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 4469741060147 at n = 10^17 (pad of m51D15).",
+      "statement": "Server work W = 33333333333344257 at n = 10^17 (pad of tri1e17).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "33333333333344257",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 73786976294838206464 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server storage S = 99999999999967232 bits at n = 10^17 (pad of tri1e17).",
       "score": {
-        "numerator": "73786976294838206464",
+        "numerator": "99999999999967232",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 4469741060147 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server communication C = 33333333333344258 bits at n = 10^17 (pad of tri1e17).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "33333333333344258",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 17879100670726 gates at n = 10^17 (pad of m51D15).",
+      "statement": "Client work L = 166666666666754792 gates at n = 10^17 (pad of tri1e17).",
       "score": {
-        "numerator": "17879100670726",
+        "numerator": "166666666666754792",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 1178045245237706358784 units at n = 10^17 (pad of m51D15).",
+      "statement": "Preprocessing P = 199999999999901696 units at n = 10^17 (pad of tri1e17).",
       "score": {
-        "numerator": "1178045245237706358784",
+        "numerator": "199999999999901696",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() and emit declared native points in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 17,
         "pts": [
           {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "tri1e17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "99999999999967232",
+              "1017252604167",
+              "1017252604167",
+              "33333333333344256",
+              "1",
+              "0",
+              "2",
+              "33333333333344256"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "99999999999967232",
+              "1017252604167",
+              "1017252604167",
+              "33333333333344256",
+              "1",
+              "99999999999934464",
+              "2",
+              "33333333333344256"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "747",
+            "gr": "166666666666754045",
             "kc": "p",
-            "kp": "p"
+            "kp": "128"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m51D15",
+          "x": "tri1e17",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "4469741060147",
-          "S": "73786976294838206464",
-          "C": "4469741060147",
-          "L": "17879100670726",
-          "P": "1178045245237706358784"
+          "W": "33333333333344257",
+          "S": "99999999999967232",
+          "C": "33333333333344258",
+          "L": "166666666666754792",
+          "P": "199999999999901696"
         }
       }
     }
