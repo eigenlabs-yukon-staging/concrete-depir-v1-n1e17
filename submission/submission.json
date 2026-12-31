@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^17",
+  "title": "Generalized Zero-Block Symmetric (t, t-1) Bilinear Four-Russians WY D=3 (pad K207b12t4, d=9.53x + 5-point S=6.86n..335n Pareto Frontier)",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For all integers 4 <= b <= 15, K >= 6 (B = 2^b, g = 32768/B, G = ceil((K - 2)/g), r_last = (K - 2) - (G - 1)*g, m = K*B) with 2*r_last > g, integer 2 <= t <= 7, and non-negative integers (c_t, c_{t-1}) with t*c_t + (t - 1)*c_{t-1} = B, c_t >= 1, and (c_{t-1} = 0 when t = 2) (N_c = c_t + c_{t-1}, U = (2^t - 1)*c_t + (2^{t-1} - 1)*c_{t-1}, n_0 = C(K, 3)*B^3, R = C(K, 2)*G*N_c^2, U_bits = 3*C(K, 3)*B*N_c^2, D_blk(b) = D_ung(b) + 2 where D_ung(1) = 0 and D_ung(k) = D_ung(floor(k/2)) + D_ung(ceil(k/2)) + 2^k), the Generalized Ceil-Aligned Zero-Block Address-Gated Symmetric (t, t-1)-Partitioned Bilinear Four-Russians binary Woodruff-Yekhanin degree-3 two-server PIR scheme with recursive balanced block decoders of proof.md is perfectly correct and perfectly private, achieves symmetric per-server quantities (S_j = 32768*(1 + C(K, 2)*G*U^2) - (g - r_last)*B, R_j = B_j = R, U_j = U_bits, G_A,j = (U_bits - m) + K*((t - 1)*c_t + (t - 2)*c_{t-1}) + G_addr_all(K, b, t, c_t, c_{t-1}, 32768), G_P,j = 3*C(K, 3)*B*U*(U - B), C_q,j = C_a,j = m) and exact client gate counts G_Q = Q_unrank(K) + (4*K - 9)*b + K*D_blk(b) + m and G_R = 3*m - 1, matching proof.md section 0 and costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e17",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "woodruff-yekhanin",
+          "variant": "wy-d3-four-russians-sym-t-zblk-recdec-4KiB",
+          "params": "integers 4 <= b <= 15, K >= 6, G = ceil((K - 2)/(32768/2^b)), 2*r_last > 32768/2^b, 2 <= t <= 7, ct >= 1, ct1 >= 0 (ct1 = 0 if t = 2), t*ct + (t - 1)*ct1 = 2^b, w = 32768",
+          "costs_sha256": "a003a529dd8c7aaafc77f0ae4a4a9aeddf8fa7b843b73635b416c8fcaf479e51",
           "headline_point": {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "K207b12t4",
+            "n0": "100119810838364160",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "4285616293203169280",
+              "581273911296",
+              "581273911296",
+              "18772464532193280",
+              "18779021853631488",
+              "3097456647811891200",
+              "847872",
+              "847872"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "4285616293203169280",
+              "581273911296",
+              "581273911296",
+              "18772464532193280",
+              "18779021853631488",
+              "3097456647811891200",
+              "847872",
+              "847872"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "1755226",
+            "gr": "2543615",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m51D15",
+            "x": "K207b12t4",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "4469741060147",
-            "S": "73786976294838206464",
-            "C": "4469741060147",
-            "L": "17879100670726",
-            "P": "1178045245237706358784"
+            "W": "37826205378978816",
+            "S": "4285616293203169280",
+            "C": "1695744",
+            "L": "4298841",
+            "P": "7383072941015060480"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 4469741060147 at n = 10^17 (pad of m51D15).",
+      "statement": "Server work W = 37826205378978816 at n = 10^17 (pad of K207b12t4).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "37826205378978816",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 73786976294838206464 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server storage S = 4285616293203169280 bits at n = 10^17 (pad of K207b12t4).",
       "score": {
-        "numerator": "73786976294838206464",
+        "numerator": "4285616293203169280",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 4469741060147 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server communication C = 1695744 bits at n = 10^17 (pad of K207b12t4).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "1695744",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 17879100670726 gates at n = 10^17 (pad of m51D15).",
+      "statement": "Client work L = 4298841 gates at n = 10^17 (pad of K207b12t4).",
       "score": {
-        "numerator": "17879100670726",
+        "numerator": "4298841",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 1178045245237706358784 units at n = 10^17 (pad of m51D15).",
+      "statement": "Preprocessing P = 7383072941015060480 units at n = 10^17 (pad of K207b12t4).",
       "score": {
-        "numerator": "1178045245237706358784",
+        "numerator": "7383072941015060480",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() and emit declared native points in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 17,
         "pts": [
           {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "K207b12t4",
+            "n0": "100119810838364160",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "4285616293203169280",
+              "581273911296",
+              "581273911296",
+              "18772464532193280",
+              "18779021853631488",
+              "3097456647811891200",
+              "847872",
+              "847872"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "4285616293203169280",
+              "581273911296",
+              "581273911296",
+              "18772464532193280",
+              "18779021853631488",
+              "3097456647811891200",
+              "847872",
+              "847872"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "1755226",
+            "gr": "2543615",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m51D15",
+          "x": "K207b12t4",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "4469741060147",
-          "S": "73786976294838206464",
-          "C": "4469741060147",
-          "L": "17879100670726",
-          "P": "1178045245237706358784"
+          "W": "37826205378978816",
+          "S": "4285616293203169280",
+          "C": "1695744",
+          "L": "4298841",
+          "P": "7383072941015060480"
         }
       }
     }
