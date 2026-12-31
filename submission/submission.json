@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^17",
+  "title": "Block-Interleaved 4-Chunk Odd/Even Hadamard Two-Server PIR (Perfect Privacy, S = 2n, W = n/4) at n = 10^17",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For every integer L >= 1 (w = 32768, n_0 = 4*L*w), the block-interleaved 4-chunk odd/even Hadamard two-server PIR scheme of proof.md is perfectly correct (kc = p) and perfectly private (kp = p, 3 fair coins), achieving S_1 = 8*L*w, S_2 = 7*L*w, R_1 = R_2 = B_1 = B_2 = L, U_1 = U_2 = L*w, G_A,1 = G_A,2 = 0, G_P,1 = 6*L*w, G_P,2 = 7*L*w, C_q,1 = C_q,2 = 3, C_a,1 = C_a,2 = L*w, G_Q = 11, and G_R = 5*L*w - 3, matching proof.md section 0 and costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e17",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "hadamard-4chunk",
+          "variant": "hadamard-4chunk-interleaved-4KiB",
+          "params": "integer L >= 1, w = 32768",
+          "costs_sha256": "3c1c2cda5d9fc2b86bffba21598803df3c62b2012fb18ec45df73488472de94c",
           "headline_point": {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "had4_1e17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "200000000000000000",
+              "762939453125",
+              "762939453125",
+              "25000000000000000",
+              "0",
+              "150000000000000000",
+              "3",
+              "25000000000000000"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "175000000000000000",
+              "762939453125",
+              "762939453125",
+              "25000000000000000",
+              "0",
+              "175000000000000000",
+              "3",
+              "25000000000000000"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "11",
+            "gr": "124999999999999997",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m51D15",
+            "x": "had4_1e17",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "4469741060147",
-            "S": "73786976294838206464",
-            "C": "4469741060147",
-            "L": "17879100670726",
-            "P": "1178045245237706358784"
+            "W": "25000000000000000",
+            "S": "200000000000000000",
+            "C": "25000000000000003",
+            "L": "125000000000000008",
+            "P": "350000000000000000"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 4469741060147 at n = 10^17 (pad of m51D15).",
+      "statement": "Server work W = 25000000000000000 at n = 10^17 (pad of had4_1e17).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "25000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 73786976294838206464 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server storage S = 200000000000000000 bits at n = 10^17 (pad of had4_1e17).",
       "score": {
-        "numerator": "73786976294838206464",
+        "numerator": "200000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 4469741060147 bits at n = 10^17 (pad of m51D15).",
+      "statement": "Per-server communication C = 25000000000000003 bits at n = 10^17 (pad of had4_1e17).",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "25000000000000003",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 17879100670726 gates at n = 10^17 (pad of m51D15).",
+      "statement": "Client work L = 125000000000000008 gates at n = 10^17 (pad of had4_1e17).",
       "score": {
-        "numerator": "17879100670726",
+        "numerator": "125000000000000008",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 1178045245237706358784 units at n = 10^17 (pad of m51D15).",
+      "statement": "Preprocessing P = 350000000000000000 units at n = 10^17 (pad of had4_1e17).",
       "score": {
-        "numerator": "1178045245237706358784",
+        "numerator": "350000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Run small_case_test() and emit declared native points in the Docker sandbox.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 17,
         "pts": [
           {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "had4_1e17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "200000000000000000",
+              "762939453125",
+              "762939453125",
+              "25000000000000000",
+              "0",
+              "150000000000000000",
+              "3",
+              "25000000000000000"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "175000000000000000",
+              "762939453125",
+              "762939453125",
+              "25000000000000000",
+              "0",
+              "175000000000000000",
+              "3",
+              "25000000000000000"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "11",
+            "gr": "124999999999999997",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m51D15",
+          "x": "had4_1e17",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "4469741060147",
-          "S": "73786976294838206464",
-          "C": "4469741060147",
-          "L": "17879100670726",
-          "P": "1178045245237706358784"
+          "W": "25000000000000000",
+          "S": "200000000000000000",
+          "C": "25000000000000003",
+          "L": "125000000000000008",
+          "P": "350000000000000000"
         }
       }
     }
