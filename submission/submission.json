@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^17",
+  "title": "Split download with recursive digit selection at 10^17 bits",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "For every even native size at least two the stated two-server retrieval scheme is perfectly correct and perfectly private and has the exact circuit and storage costs in the theorem. The listed grid points instantiate these formulas.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e17",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "recursive-download",
+          "variant": "recursive-17",
+          "params": "even n >= 2",
+          "costs_sha256": "ddf7d6cd63672efe2f193165d4813612cc9611748dc2bcc8926ca88b637d2bab",
           "headline_point": {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "recursive-17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "50000000000000000",
+              "1525878906250",
+              "1525878906250",
+              "50000000000000000",
+              "0",
+              "0",
+              "0",
+              "50000000000000000"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "50000000000000000",
+              "1525878906250",
+              "1525878906250",
+              "50000000000000000",
+              "0",
+              "0",
+              "0",
+              "50000000000000000"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "0",
+            "gr": "200000000641037745",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m51D15",
+            "x": "recursive-17",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "4469741060147",
-            "S": "73786976294838206464",
-            "C": "4469741060147",
-            "L": "17879100670726",
-            "P": "1178045245237706358784"
+            "W": "50000000000000000",
+            "S": "50000000000000000",
+            "C": "50000000000000000",
+            "L": "200000000641037745",
+            "P": "50000000000000000"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 4469741060147 at n = 10^17 (pad of m51D15).",
+      "statement": "W = 50000000000000000 at 10^17 bits for the identity pad conversion.",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "50000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 73786976294838206464 bits at n = 10^17 (pad of m51D15).",
+      "statement": "S = 50000000000000000 at 10^17 bits for the identity pad conversion.",
       "score": {
-        "numerator": "73786976294838206464",
+        "numerator": "50000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 4469741060147 bits at n = 10^17 (pad of m51D15).",
+      "statement": "C = 50000000000000000 at 10^17 bits for the identity pad conversion.",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "50000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 17879100670726 gates at n = 10^17 (pad of m51D15).",
+      "statement": "L = 200000000641037745 at 10^17 bits for the identity pad conversion.",
       "score": {
-        "numerator": "17879100670726",
+        "numerator": "200000000641037745",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 1178045245237706358784 units at n = 10^17 (pad of m51D15).",
+      "statement": "P = 50000000000000000 at 10^17 bits for the identity pad conversion.",
       "score": {
-        "numerator": "1178045245237706358784",
+        "numerator": "50000000000000000",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Check the recursive selector and emit native costs for the listed sizes.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 17,
         "pts": [
           {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "recursive-17",
+            "n0": "100000000000000000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "50000000000000000",
+              "1525878906250",
+              "1525878906250",
+              "50000000000000000",
+              "0",
+              "0",
+              "0",
+              "50000000000000000"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "50000000000000000",
+              "1525878906250",
+              "1525878906250",
+              "50000000000000000",
+              "0",
+              "0",
+              "0",
+              "50000000000000000"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "0",
+            "gr": "200000000641037745",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m51D15",
+          "x": "recursive-17",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "4469741060147",
-          "S": "73786976294838206464",
-          "C": "4469741060147",
-          "L": "17879100670726",
-          "P": "1178045245237706358784"
+          "W": "50000000000000000",
+          "S": "50000000000000000",
+          "C": "50000000000000000",
+          "L": "200000000641037745",
+          "P": "50000000000000000"
         }
       }
     }
