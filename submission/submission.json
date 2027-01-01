@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "title": "Starter: Finite-difference two-server PIR (4 KiB records) at n = 10^17",
+  "title": "Nested affine pair covers at n = 10^17",
   "claims": [
     {
-      "statement": "For every odd D with 3 <= D <= m/2, the two-server finite-difference scheme of proof.md (one 4 KiB record per evaluation point, w = 32768 copies) is perfectly correct and perfectly private, and its per-server quantities and client gate counts match proof.md section 0 and costs.py.",
+      "statement": "Only for h=15,a=15,e=6,b=56640,d=59,R=3779,Q=56659,c=73,w=32768,n0=100483525804032000 the protocol in proof.md is perfectly correct and perfectly private for each single server, with exactly the costs in costs.py.",
       "evidence": [
         "proof.md",
         "costs.py"
@@ -14,59 +14,59 @@
         "size": "1e17",
         "kind": "theorem",
         "data": {
-          "family": "finite-differences",
-          "variant": "fd-table-4KiB",
-          "params": "integer m, odd integer D, 3 <= D <= m/2, k = 32768",
-          "costs_sha256": "200dd6a9032225ddcfc536803858e793dc9aa6f5ea5b6c5fcd628e9ea6b87b70",
+          "family": "nested",
+          "variant": "nested-17",
+          "params": "h=15,a=15,e=6,b=56640,d=59,R=3779,Q=56659,c=73,w=32768,n0=100483525804032000",
+          "costs_sha256": "1ef700d5cd7bcc437d088152b2c88139cb1aea1d93b3b699f5bac2ca7d9e6720",
           "headline_point": {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "nested-17",
+            "n0": "100483525804032000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "95112204046296914304",
+              "88821614681",
+              "88821614681",
+              "2897283877128000",
+              "2897283876278400",
+              "182723775692889520648",
+              "849600",
+              "849600"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "95112204046296914304",
+              "88821614681",
+              "88821614681",
+              "2897283877128000",
+              "2897283876278400",
+              "182723775692889520648",
+              "849600",
+              "849600"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "5118338",
+            "gr": "2548799",
             "kc": "p",
             "kp": "p"
           },
           "conversion": {
             "kind": "pad",
-            "x": "m51D15",
+            "x": "nested-17",
             "y": "",
             "a": "1",
             "b": "1"
           },
           "exact_scores": {
-            "W": "4469741060147",
-            "S": "73786976294838206464",
-            "C": "4469741060147",
-            "L": "17879100670726",
-            "P": "1178045245237706358784"
+            "S": "95112204046296914304",
+            "P": "277835979739186434952",
+            "W": "5807790546145408",
+            "C": "1699200",
+            "L": "7667137"
           }
         }
       }
     },
     {
-      "statement": "Server work W = 4469741060147 at n = 10^17 (pad of m51D15).",
+      "statement": "W = 5807790546145408 at n = 10^17 using the pad conversion for nested-17.",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "5807790546145408",
         "denominator": "1"
       },
       "evidence": [
@@ -75,9 +75,9 @@
       ]
     },
     {
-      "statement": "Per-server storage S = 73786976294838206464 bits at n = 10^17 (pad of m51D15).",
+      "statement": "S = 95112204046296914304 at n = 10^17 using the pad conversion for nested-17.",
       "score": {
-        "numerator": "73786976294838206464",
+        "numerator": "95112204046296914304",
         "denominator": "1"
       },
       "evidence": [
@@ -86,9 +86,9 @@
       ]
     },
     {
-      "statement": "Per-server communication C = 4469741060147 bits at n = 10^17 (pad of m51D15).",
+      "statement": "C = 1699200 at n = 10^17 using the pad conversion for nested-17.",
       "score": {
-        "numerator": "4469741060147",
+        "numerator": "1699200",
         "denominator": "1"
       },
       "evidence": [
@@ -97,9 +97,9 @@
       ]
     },
     {
-      "statement": "Client work L = 17879100670726 gates at n = 10^17 (pad of m51D15).",
+      "statement": "L = 7667137 at n = 10^17 using the pad conversion for nested-17.",
       "score": {
-        "numerator": "17879100670726",
+        "numerator": "7667137",
         "denominator": "1"
       },
       "evidence": [
@@ -108,9 +108,9 @@
       ]
     },
     {
-      "statement": "Preprocessing P = 1178045245237706358784 units at n = 10^17 (pad of m51D15).",
+      "statement": "P = 277835979739186434952 at n = 10^17 using the pad conversion for nested-17.",
       "score": {
-        "numerator": "1178045245237706358784",
+        "numerator": "277835979739186434952",
         "denominator": "1"
       },
       "evidence": [
@@ -123,7 +123,7 @@
     {
       "id": "run_costs",
       "source": "costs.py",
-      "purpose": "Run starter small_case_test() and emit declared native points in the Docker sandbox.",
+      "purpose": "Test rank and setup circuits, scan native rank gates and emit exact costs for the declared tuple.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -166,47 +166,47 @@
         "k": 17,
         "pts": [
           {
-            "id": "m51D15",
-            "n0": "104486509983170560",
+            "id": "nested-17",
+            "n0": "100483525804032000",
             "s1": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "95112204046296914304",
+              "88821614681",
+              "88821614681",
+              "2897283877128000",
+              "2897283876278400",
+              "182723775692889520648",
+              "849600",
+              "849600"
             ],
             "s2": [
-              "73786976294838206464",
-              "136405672",
-              "136405672",
-              "4469741060096",
-              "51",
-              "1104258268942868152320",
-              "51",
-              "4469741060096"
+              "95112204046296914304",
+              "88821614681",
+              "88821614681",
+              "2897283877128000",
+              "2897283876278400",
+              "182723775692889520648",
+              "849600",
+              "849600"
             ],
-            "gq": "24725",
-            "gr": "17879100646001",
+            "gq": "5118338",
+            "gr": "2548799",
             "kc": "p",
             "kp": "p"
           }
         ],
         "conversion": {
           "kind": "pad",
-          "x": "m51D15",
+          "x": "nested-17",
           "y": "",
           "a": "1",
           "b": "1"
         },
         "claimed_scores": {
-          "W": "4469741060147",
-          "S": "73786976294838206464",
-          "C": "4469741060147",
-          "L": "17879100670726",
-          "P": "1178045245237706358784"
+          "S": "95112204046296914304",
+          "P": "277835979739186434952",
+          "W": "5807790546145408",
+          "C": "1699200",
+          "L": "7667137"
         }
       }
     }
